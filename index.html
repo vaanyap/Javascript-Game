@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pig Game</title>
+    <link rel="stylesheet" href="Pig game.css">
+       <script src="https://cdn.jsdelivr.net/npm/p5@1.4.2/lib/p5.js"></script>
+
+</head>
+<body>
+     <script>
+        let player=1;
+        let currentScore=0;
+        let finalScore=0;
+        let currentScore2=0;
+        let finalScore2=0;
+             
+                function setup(){
+                    alert("Let's start the pig game.(please type in all caps for best performance)");
+                    createCanvas("950,600");
+                }
+               
+
+                function draw(){
+                    if(finalScore>=50 || finalScore2>=50){
+
+                            if(finalScore>=50)
+
+                            {alert("Game over, Player 1 is the winner");}
+                            else
+                            {alert("Game over, Player 2 is the winner ");}
+                           
+                            }
+
+                    else{
+                        let ans=prompt("Player " + player + ". Do you choose to HOLD or ROLL?")
+                     if(ans.trim().toUpperCase()=="ROLL"){
+                        roll();
+                    }
+                    else{
+                        alert("You have chosen to skip your turn, next player's turn");
+                       
+                    }
+                    if(player==1){
+                            player=2;
+                        }
+                        else{
+                            player=1;
+                        }
+                    }
+                }
+
+                function roll(){
+
+                     let roll1=Math.floor(Math.random()*7);
+                    let roll2=Math.floor(Math.random()*7);
+                    let tempScore=0;
+                    if(roll1==1){
+                        tempScore=0
+                    }
+                    if(roll2==1){
+                        tempScore=0
+                    }
+                    if(roll1>=2){
+                        tempScore=roll1;
+                    }
+                    if(roll2>=2){
+                        tempScore+=roll2; }
+               
+                if(player==1){
+                    currentScore=tempScore;
+                    finalScore+=tempScore ;
+                     alert("Player 1 - Current score " + currentScore +" Final Score : " + finalScore);
+                   }
+                  if(player==2){
+                    currentScore2=tempScore;
+                    finalScore2+=tempScore;
+                     alert("Player 2 - Current score " + currentScore2 +" Final Score : " + finalScore2);
+                }
+                }
+    </script>  
+
+
+<h1>RULES OF PIG GAME</h1>
+<div style="width:100%;height:0;padding-bottom:72px;position:relative;"><iframe src="https://giphy.com/embed/bGtO3RlAPHkeQ" width="500px" height="500px" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></div><p><a href="https://giphy.com/gifs/reaction-pig-windmill-bGtO3RlAPHkeQ">via GIPHY</a></p>
+<h3>  This is a simple game played between two players. </h3>
+<br>
+   <h3>Each players get to roll two 6-sided dice. The game plays out based on the dice numbers that are rolled. </h3>
+   <br>
+    <h3> Rules: </h3>
+    <br>
+    <h3>Player 1 starts the game.</h3>
+    <br>
+    <h3>  Each player has two actions, ROLL or HOLD.  Each player has two scores, a current score and a final score   </h3>
+    <br>
+     <h3> Roll: </h3>
+     <br>
+     <h3>  When the user chooses to roll they will be given 2 numbers between 1-6.</h3>
+     <br>
+     <h3>When the user chooses to roll they will be given 2 numbers between 1-6.</h3>
+     <br>
+     <h3>If the player gets numbers between 2 and 6, it's a good roll.</h3>
+     <br>
+     <h3>The numbers are added to the player's current score</h3>
+     <br>
+     <h3> The player gets another turn and can now choose to ROLL again or HOLD. </h3>
+     <br>
+     <h3>If the player gets even a single 1, it's a bad roll</h3>
+     <br>
+     <h3> The players current score becomes 0.</h3>
+     <br>
+     <h3>The player's turn ends and switches to the next player</h3>
+     <br>
+     <h3>Their final score is unimpacted</h3>
+     <br>
+     <h3>  Hold:  </h3>
+     <br>
+     <h3> The players can choose to HOLD, if they feel like they don't want to risk getting a bad roll and losing all of their current score.</h3>
+     <br>
+     <h3>  When the player chooses to HOLD: </h3>
+     <br>
+     <h3>The player's current score gets added to their final score  </h3>
+     <br>
+     <h3>    Their current score becomes zero </h3>
+     <br>
+     <h3>    The turn switches to the next player</h3>
+     <br>
+     <h3>The first player to get their Final Score to 50 points wins the game!</h3>
+     <br>
+</body>
+</html>      
+  `            
+
+  
+
+body{
+    background-color: rgb(240, 127, 236);
+}
+ 
+h1{
+    float: left;
+    width: 24%;
+    padding-right: 400px;
+        padding-left: 150px;
+
+}
+
